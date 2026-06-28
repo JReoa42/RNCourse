@@ -20,17 +20,39 @@ Follow-along project for Udemy's [React Native - The Practical Guide](https://ww
 | Cmd+D    | Developer menu (iOS)                          |
 | Cmd+M    | Developer menu (Android)                      |
 
-### Install Watchman (one-time, required)
+### Watchman — what it is and why this project needs it
 
-macOS has a hard limit on how many files it can watch at once. `node_modules` alone exceeds that limit, causing Metro to crash with `EMFILE: too many open files`. Watchman is Meta's file watcher built specifically for this — it's the officially recommended solution for React Native/Expo development.
+**Watchman** is an open source file watching service built by Meta (the same company behind React Native). Its job is to watch files and folders for changes and notify other tools — like Metro — when something has been saved.
+
+**Why Metro needs it:**
+
+When you run `npx expo start`, Metro (the JavaScript bundler) has to watch every file in your project for changes so it can hot-reload the app instantly when you save. On macOS, the built-in file watcher (FSEvents) has a hard system limit on how many files it can watch at once. A typical `node_modules` folder has thousands of files — enough to exceed that limit — which causes Metro to crash immediately with:
+
+```
+Error: EMFILE: too many open files, watch
+```
+
+Watchman replaces the macOS file watcher entirely. It has no file limit, is significantly faster, and is the officially recommended setup for all React Native and Expo projects.
+
+**How to install (one-time setup):**
 
 ```bash
 brew install watchman
 ```
 
-Allow it access to the Documents folder when macOS prompts you. After installing, restart Expo and the error is gone permanently across all projects.
+When macOS prompts asking for access to the Documents folder — click **Allow**. Watchman needs access because your project lives in `~/Documents/github/RNCourse`. Without it, Watchman can't watch your project files.
 
-**Why it's not junk:** Watchman is open source, made by Meta (same company as React Native), and used by every serious React Native dev setup. Most tutorials skip mentioning it because they assume you already have it.
+After it installs, stop Expo (Ctrl+C) and restart:
+
+```bash
+npx expo start --clear
+```
+
+The EMFILE error will be gone permanently — for this project and every future React Native project on this machine. You never need to install it again.
+
+**How it works in the background:**
+
+Watchman runs as a background daemon (a small background service). Metro detects it automatically and hands off all file watching to it. You don't interact with Watchman directly — it just works silently behind the scenes every time you run `npx expo start`.
 
 ### Common startup issues
 

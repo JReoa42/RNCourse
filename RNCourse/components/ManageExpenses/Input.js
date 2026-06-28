@@ -1,13 +1,21 @@
 import { StyleSheet, Text, TextInput, View } from "react-native";
 import { GlobalStyles } from "../../constants/styles";
 
+// Reusable labeled text input used by ExpenseForm.
+// Props:
+//   label           — the text shown above the input
+//   invalid         — when true, highlights the label and input in red
+//   style           — optional extra styles for the outer container
+//   textInputConfig — any props you want forwarded to <TextInput> (value, onChangeText, etc.)
 function Input({ label, invalid, style, textInputConfig }) {
   const inputStyles = [styles.input];
 
+  // Multiline inputs need extra height so the user can see what they typed
   if (textInputConfig && textInputConfig.multiline) {
     inputStyles.push(styles.inputMultiline);
   }
 
+  // If the field is invalid, switch to the red background style
   if (invalid) {
     inputStyles.push(styles.invalidInput);
   }
@@ -17,6 +25,7 @@ function Input({ label, invalid, style, textInputConfig }) {
       <Text style={[styles.label, invalid && styles.invalidLabel]}>
         {label}
       </Text>
+      {/* Spread textInputConfig so the parent can pass any TextInput props */}
       <TextInput style={inputStyles} {...textInputConfig} />
     </View>
   );
@@ -43,7 +52,7 @@ const styles = StyleSheet.create({
   },
   inputMultiline: {
     minHeight: 100,
-    textAlignVertical: "top",
+    textAlignVertical: "top", // keeps the cursor at the top on Android
   },
   invalidLabel: {
     color: GlobalStyles.colors.error500,

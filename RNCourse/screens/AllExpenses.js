@@ -2,6 +2,7 @@ import { useContext } from "react";
 import ExpensesOutput from "../components/ExpensesOutput/ExpensesOutput";
 import { ExpensesContext } from "../store/expenses-context";
 
+// AllExpenses shows every expense ever recorded — no date filter applied
 function AllExpenses() {
   const expensesCtx = useContext(ExpensesContext);
 

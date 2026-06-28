@@ -1,6 +1,13 @@
 import { Pressable, StyleSheet, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
+// IconButton renders a single icon that can be pressed.
+// Used in the header (+ to add, trash to delete) and anywhere an icon-only button is needed.
+// Props:
+//   icon    — Ionicons icon name (e.g. "add", "trash", "star")
+//   size    — icon size in px
+//   color   — icon color
+//   onPress — function called when tapped
 function IconButton({ icon, size, color, onPress }) {
   return (
     <Pressable

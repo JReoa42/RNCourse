@@ -11,17 +11,25 @@ import { GlobalStyles } from "./constants/styles";
 import IconButton from "./components/UI/IconButton";
 import ExpensesContextProvider from "./store/expenses-context";
 
+// Two different navigators are used in this app:
+// 1. BottomTabNavigator — the two tabs at the bottom (Recent / All Expenses)
+// 2. NativeStackNavigator — sits on top and lets us push ManageExpense as a modal
 const Stack = createNativeStackNavigator();
 const BottomTabs = createBottomTabNavigator();
 
+// ExpensesOverview renders the bottom tab bar.
+// It lives INSIDE the Stack so the Stack can slide ManageExpense on top of it.
 function ExpensesOverview() {
   return (
     <BottomTabs.Navigator
+      // screenOptions applies shared settings to every tab screen
+      // navigation is passed in so the + button can navigate to ManageExpense
       screenOptions={({ navigation }) => ({
         headerStyle: { backgroundColor: GlobalStyles.colors.primary500 },
         headerTintColor: "white",
         tabBarStyle: { backgroundColor: GlobalStyles.colors.primary500 },
         tabBarActiveTintColor: GlobalStyles.colors.accent500,
+        // The + button in the top-right header opens the ManageExpense modal
         headerRight: ({ tintColor }) => (
           <IconButton
             icon="add"
@@ -64,6 +72,7 @@ export default function App() {
   return (
     <>
       <StatusBar style="light" />
+      {/* ExpensesContextProvider wraps everything so all screens can read/write expenses */}
       <ExpensesContextProvider>
         <NavigationContainer>
           <Stack.Navigator
@@ -72,11 +81,13 @@ export default function App() {
               headerTintColor: "white",
             }}
           >
+            {/* The tab navigator is the first (default) screen — header hidden because each tab has its own */}
             <Stack.Screen
               name="ExpensesOverview"
               component={ExpensesOverview}
               options={{ headerShown: false }}
             />
+            {/* ManageExpense slides up as a modal (sheet from the bottom) for add/edit */}
             <Stack.Screen
               name="ManageExpense"
               component={ManageExpense}

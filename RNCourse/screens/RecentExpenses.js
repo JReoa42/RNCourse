@@ -7,10 +7,12 @@ import { getDateMinusDays } from "../util/date";
 function RecentExpenses() {
   const expensesCtx = useContext(ExpensesContext);
 
+  // Filter to only show expenses from the last 7 days
   const recentExpenses = expensesCtx.expenses.filter((expense) => {
     const today = new Date();
     const date7DaysAgo = getDateMinusDays(today, 7);
 
+    // Keep the expense only if its date falls between 7 days ago and today
     return expense.date >= date7DaysAgo && expense.date <= today;
   });
 
